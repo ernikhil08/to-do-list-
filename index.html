@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="FocusFlow - A beautiful animated To-Do List">
+  <title>FocusFlow | Your Daily Planner</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="app">
+
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-icon">✓</span>
+        <span>Focus<span>Flow</span></span>
+      </a>
+
+      <div class="date-chip">
+        <span class="live-dot"></span>
+        <span id="todayDate">Today</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">A CLEAR MIND STARTS HERE</p>
+
+      <h1>
+        Make space for<br>
+        <span>what matters.</span>
+      </h1>
+
+      <p class="hero-copy">
+        Plan your day, take one step at a time,
+        and celebrate every little win.
+      </p>
+    </section>
+
+    <section class="dashboard">
+
+      <div class="dashboard-heading">
+        <div>
+          <p class="eyebrow small">YOUR WORKSPACE</p>
+          <h2>Today's focus</h2>
+          <p class="muted">A little progress adds up.</p>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-ring" id="progressRing">
+            <div class="progress-inner">
+              <strong id="progressValue">0%</strong>
+              <span>DONE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form id="taskForm" class="task-form">
+
+        <label class="sr-only" for="taskInput">
+          Write a task
+        </label>
+
+        <span class="input-sparkle">✦</span>
+
+        <input
+          id="taskInput"
+          type="text"
+          maxlength="120"
+          placeholder="What would you like to accomplish?"
+          autocomplete="off"
+          required
+        >
+
+        <button class="add-button" type="submit">
+          <span>＋</span> Add task
+        </button>
+
+      </form>
+
+      <div class="list-header">
+
+        <div class="filters">
+          <button class="filter active" data-filter="all" type="button">
+            All <span id="allCount">0</span>
+          </button>
+
+          <button class="filter" data-filter="active" type="button">
+            In progress <span id="activeCount">0</span>
+          </button>
+
+          <button class="filter" data-filter="completed" type="button">
+            Completed <span id="completedCount">0</span>
+          </button>
+        </div>
+
+        <button id="clearCompleted" class="clear-button" type="button">
+          Clear completed
+        </button>
+
+      </div>
+
+      <ul id="taskList" class="task-list" aria-live="polite"></ul>
+
+      <div id="emptyState" class="empty-state">
+        <div class="empty-art">✧</div>
+        <h3>Nothing on your list yet</h3>
+        <p>Add your first task and get the momentum going.</p>
+      </div>
+
+      <footer class="dashboard-footer">
+        <span id="remainingText">Ready when you are.</span>
+
+        <span class="footer-note">
+          ONE STEP AT A TIME <b>✦</b>
+        </span>
+      </footer>
+
+    </section>
+
+    <footer class="page-footer">
+      Made for your goals, powered by focus.
+      <span>✦</span>
+    </footer>
+
+    <div id="toast" class="toast" role="status"></div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
